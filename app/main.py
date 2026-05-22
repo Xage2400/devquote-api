@@ -7,10 +7,10 @@ app = FastAPI(
     title="DevQuote API",
     description="A REST API serving developer & programming quotes. Built with FastAPI + DynamoDB on AWS Lambda.",
     version="1.0.0",
-    contact={"name": "Ash", "url": "https://github.com/ash"},
+    root_path="/prod",
+    contact={"name": "Ash", "url": "https://github.com/Xage2400"},
 )
 
-# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -18,7 +18,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Routers
 app.include_router(auth.router)
 app.include_router(quotes.router)
 
@@ -37,5 +36,4 @@ async def health():
     return {"status": "ok"}
 
 
-# AWS Lambda handler
 handler = Mangum(app)
